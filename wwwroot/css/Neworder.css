@@ -1,0 +1,144 @@
+﻿/* =========================================================
+   Restaurant POS — New Order (Step 1: Order Type) Styles
+   ========================================================= */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    color: var(--terracotta);
+    text-decoration: none;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+
+/* ---------- Step indicator ---------- */
+
+.step-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.step-dot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.step-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #E5D8C9;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.step-dot.active .step-num {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+    color: #fff;
+}
+
+.step-dot.done .step-num {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+}
+
+.step-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.step-dot.active .step-label {
+    color: var(--espresso);
+    font-weight: 600;
+}
+
+.step-line {
+    width: 60px;
+    height: 2px;
+    background: #E5D8C9;
+    margin-bottom: 1.3rem;
+}
+
+/* ---------- Order type cards ---------- */
+
+.order-type-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.order-type-card {
+    background: #fff;
+    border: 1.5px solid #EFE2D3;
+    border-radius: 16px;
+    padding: 2.25rem 1.5rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--espresso);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+    .order-type-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px rgba(43, 27, 23, 0.1);
+        border-color: var(--terracotta);
+    }
+
+.otc-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: rgba(201, 106, 61, 0.1);
+    color: var(--terracotta);
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.1rem;
+}
+
+.order-type-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin: 0 0 0.5rem 0;
+}
+
+.order-type-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 768px) {
+    .order-type-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .step-line {
+        width: 32px;
+    }
+}

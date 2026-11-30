@@ -1,0 +1,51 @@
+/* Kitchen, Menu Management, Billing, slips. Uses the theme variables from Dashboard.css */
+.status-billing{background:#efe2f7;color:#6b3a8a}
+.status-paid{background:#e3f1e8;color:#1e6b3a}
+.status-cancelled{background:#f6dcda;color:var(--red,#b3261e)}
+.om-empty{color:var(--text-muted,#7a6a61);margin:6px 0}
+.kds-board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 24px 24px}
+.kds-col{margin:0!important;min-width:0}
+.kot-card{background:#fff;border:1px solid #e6d9cc;border-left:5px solid var(--terracotta,#c96a3d);border-radius:10px;padding:12px;margin-top:10px}
+.kot-card.late{border-left-color:var(--red,#b3261e);background:#fff6f5}
+.kot-top{display:flex;justify-content:space-between;gap:8px}
+.kot-time{color:var(--text-muted,#7a6a61)}
+.kot-items{list-style:none;padding:0;margin:8px 0}
+.kot-items li{padding:3px 0;border-bottom:1px dashed #eadfd3}
+.kot-qty{font-weight:700;color:var(--terracotta,#c96a3d)}
+.kot-actions,.row-actions,.form-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.kot-actions form,.row-actions form{margin:0}
+.kot-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #d9c8b8;border-radius:8px;background:#fff;color:var(--espresso,#2b1b17);font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
+.kot-btn:hover{border-color:var(--terracotta,#c96a3d)}
+.kot-btn.primary{background:var(--terracotta,#c96a3d);border-color:var(--terracotta,#c96a3d);color:#fff}
+.kot-btn.danger{color:var(--red,#b3261e)}
+.tbl-wrap{overflow-x:auto}
+.pos-table{width:100%;border-collapse:collapse}
+.pos-table th,.pos-table td{padding:10px 12px;border-bottom:1px solid #eadfd3;text-align:left;vertical-align:middle}
+.pos-table small{color:var(--text-muted,#7a6a61)}
+.row-off{opacity:.6}
+.pill{border:0;border-radius:20px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+.pill.on{background:#e3f1e8;color:#1e6b3a}.pill.off{background:#eee;color:#666}
+.form-panel{max-width:560px}
+.pos-form{display:flex;flex-direction:column;gap:14px}
+.pos-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500}
+.pos-form input,.pos-form select{padding:9px 10px;border:1px solid #d9c8b8;border-radius:8px;font:inherit;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-error{background:#f6dcda;color:var(--red,#b3261e);padding:10px 12px;border-radius:8px;margin-bottom:12px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 24px 16px}
+.stat{background:#fff;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column}
+.stat span{color:var(--text-muted,#7a6a61);font-size:13px}.stat b{font-size:24px}
+.bill-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eadfd3;flex-wrap:wrap}
+.bill-row form{margin:0}
+.bill-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;padding:0 24px 24px}
+.bill-grid .om-panel{margin:0!important}
+.receipt-head{text-align:center;margin-bottom:10px}.receipt-head p{margin:2px 0;font-size:13px}
+.slip-row{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.slip-row.grand{font-weight:700;font-size:18px;border-top:2px solid #2b1b17;margin-top:6px;padding-top:8px}
+.slip-c{text-align:center;margin:4px 0}
+.change{margin:0;font-weight:600;color:var(--green,#3e8e5b)}
+.slip-body{font-family:"Courier New",monospace;background:#fff;margin:0}
+.slip{width:300px;margin:20px auto}
+.slip h2{text-align:center;font-size:16px}
+.slip-btn{display:block;margin:16px auto;padding:8px 20px}
+@media(max-width:1000px){.kds-board,.bill-grid,.stat-row{grid-template-columns:1fr}}
+@media print{.sidebar,.topbar,.no-print,.stat-row{display:none!important}.main-area{margin:0!important}.bill-grid{display:block;padding:0}.om-panel{box-shadow:none!important;border:0!important}}

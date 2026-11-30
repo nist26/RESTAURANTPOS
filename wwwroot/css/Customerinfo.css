@@ -1,0 +1,123 @@
+﻿
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    color: var(--terracotta);
+    text-decoration: none;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.customer-info-panel {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.customer-info-form .form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--espresso);
+    margin-bottom: 0.4rem;
+}
+
+.optional-tag {
+    font-weight: 400;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+
+.custom-input {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 1.5px solid #E5D8C9;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 0.95rem;
+    color: var(--espresso);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+textarea.custom-input {
+    resize: vertical;
+}
+
+.custom-input::placeholder {
+    color: #B7A79A;
+}
+
+.custom-input:focus {
+    outline: none;
+    border-color: var(--terracotta);
+    box-shadow: 0 0 0 3px rgba(201, 106, 61, 0.15);
+}
+
+.invalid-feedback-custom {
+    display: none;
+    color: #b3261e;
+    font-size: 0.8rem;
+    margin-top: 0.35rem;
+}
+
+.form-group.has-error .custom-input {
+    border-color: #b3261e;
+}
+
+.form-group.has-error .invalid-feedback-custom {
+    display: block;
+}
+
+.continue-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--terracotta);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    transition: background-color 0.2s ease;
+}
+
+    .continue-btn:hover {
+        background: var(--terracotta-hover);
+    }
+
+.rider-section {
+    margin-top: 0.5rem;
+    margin-bottom: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px dashed #EFE2D3;
+}
+
+.rider-section-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin: 0 0 0.9rem 0;
+}
+
+    .rider-section-label .optional-tag {
+        text-transform: none;
+        font-weight: 400;
+        letter-spacing: normal;
+    }

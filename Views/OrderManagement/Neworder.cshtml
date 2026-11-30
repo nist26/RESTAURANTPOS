@@ -1,0 +1,129 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "New Order | Restaurant POS";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/css/Dashboard.css" />
+    <link rel="stylesheet" href="~/css/Neworder.css" />
+</head>
+<body>
+
+    <div class="dashboard-shell">
+
+        <!-- ===================== SIDEBAR ===================== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo"><i class="bi bi-shop"></i></div>
+                <div class="sidebar-brand-text">
+                    <span class="sidebar-name">Terracotta Bistro</span>
+                    <span class="sidebar-sub">Restaurant POS</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/Dashboard/Dash" class="nav-item">
+                    <i class="bi bi-grid-1x2"></i> <span>Dashboard</span>
+                </a>
+                <a href="/OrderManagement/Order" class="nav-item active">
+                    <i class="bi bi-receipt"></i> <span>Order Management</span>
+                </a>
+                <a href="/Kitchen/Index" class="nav-item">
+                    <i class="bi bi-egg-fried"></i> <span>Kitchen</span>
+                </a>
+                <a href="/MenuManagement/Index" class="nav-item">
+                    <i class="bi bi-journal-richtext"></i> <span>Menu Management</span>
+                </a>
+                <a href="/Billing/Index" class="nav-item">
+                    <i class="bi bi-credit-card"></i> <span>Billing &amp; Payment</span>
+                </a>
+                <a href="/Billing/History" class="nav-item">
+                    <i class="bi bi-clock-history"></i> <span>Order History</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="bi bi-bar-chart"></i> <span>Reports</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item logout-link">
+                    <i class="bi bi-box-arrow-right"></i> <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- ===================== MAIN CONTENT ===================== -->
+        <div class="main-area">
+
+            <header class="topbar">
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div class="topbar-title">
+                    <a href="/OrderManagement/Order" class="back-link">
+                        <i class="bi bi-arrow-left"></i> Back to Order Management
+                    </a>
+                    <h1>New Order</h1>
+                    <p>Step 1 of 3 — choose the order type to continue.</p>
+                </div>
+            </header>
+
+            <!-- Step indicator -->
+            <div class="step-indicator">
+                <div class="step-dot active">
+                    <span class="step-num">1</span>
+                    <span class="step-label">Order Type</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step-dot">
+                    <span class="step-num">2</span>
+                    <span class="step-label">Menu</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step-dot">
+                    <span class="step-num">3</span>
+                    <span class="step-label">Summary</span>
+                </div>
+            </div>
+
+            <!-- Order type cards -->
+            <section class="order-type-grid">
+
+                <a href="/OrderManagement/Selecttable" class="order-type-card">
+                    <div class="otc-icon"><i class="bi bi-cup-straw"></i></div>
+                    <h3>Dine-in</h3>
+                    <p>Customer is seated at a table in the restaurant.</p>
+                </a>
+
+                <a href="/OrderManagement/Customerinfo?orderType=takeaway" class="order-type-card">
+                    <div class="otc-icon"><i class="bi bi-bag"></i></div>
+                    <h3>Takeaway</h3>
+                    <p>Customer will pick up the order themselves.</p>
+                </a>
+
+                <a href="/OrderManagement/Customerinfo?orderType=delivery" class="order-type-card">
+                    <div class="otc-icon"><i class="bi bi-truck"></i></div>
+                    <h3>Delivery</h3>
+                    <p>Order will be delivered to the customer's address.</p>
+                </a>
+
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/Dashboard.js"></script>
+</body>
+</html>

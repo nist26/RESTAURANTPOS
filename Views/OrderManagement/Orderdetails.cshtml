@@ -1,0 +1,190 @@
+@model RESTAURANTPOS.Models.PosOrder
+@{
+    Layout = null;
+    ViewData["Title"] = "Order Details | Restaurant POS";
+    var orderId = Model.Id;
+    var where = Model.Type == "dinein" ? "Table " + Model.Table : Model.TypeLabel;
+    var idx = Array.IndexOf(RESTAURANTPOS.Services.OrderStore.Flow, Model.Status);
+    string? next = idx >= 0 && idx < RESTAURANTPOS.Services.OrderStore.Flow.Length - 1 ? RESTAURANTPOS.Services.OrderStore.Flow[idx + 1] : null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/css/Dashboard.css" />
+    <link rel="stylesheet" href="~/css/Order.css" />
+    <link rel="stylesheet" href="~/css/Orderdetails.css" />
+</head>
+<body>
+
+    <div class="dashboard-shell">
+
+        <!-- ===================== SIDEBAR ===================== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo"><i class="bi bi-shop"></i></div>
+                <div class="sidebar-brand-text">
+                    <span class="sidebar-name">Terracotta Bistro</span>
+                    <span class="sidebar-sub">Restaurant POS</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/Dashboard/Dash" class="nav-item">
+                    <i class="bi bi-grid-1x2"></i> <span>Dashboard</span>
+                </a>
+                <a href="/OrderManagement/Order" class="nav-item active">
+                    <i class="bi bi-receipt"></i> <span>Order Management</span>
+                </a>
+                <a href="/Kitchen/Index" class="nav-item">
+                    <i class="bi bi-egg-fried"></i> <span>Kitchen</span>
+                </a>
+                <a href="/MenuManagement/Index" class="nav-item">
+                    <i class="bi bi-journal-richtext"></i> <span>Menu Management</span>
+                </a>
+                <a href="/Billing/Index" class="nav-item">
+                    <i class="bi bi-credit-card"></i> <span>Billing &amp; Payment</span>
+                </a>
+                <a href="/Billing/History" class="nav-item">
+                    <i class="bi bi-clock-history"></i> <span>Order History</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="bi bi-bar-chart"></i> <span>Reports</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item logout-link">
+                    <i class="bi bi-box-arrow-right"></i> <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- ===================== MAIN CONTENT ===================== -->
+        <div class="main-area">
+
+            <header class="topbar">
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div class="topbar-title">
+                    <a href="/OrderManagement/Order" class="back-link">
+                        <i class="bi bi-arrow-left"></i> Back to Order Management
+                    </a>
+                    <h1>Order @orderId</h1>
+                    <p>@where · @Model.TypeLabel · Placed at @Model.PlacedAt.ToString("h:mm tt")</p>
+                </div>
+            </header>
+
+            <div class="order-details-grid">
+                <section class="om-panel od-items-panel">
+                    <div class="panel-header">
+                        <h2>Order Items</h2>
+                        <span class="status-badge status-@Model.Status.ToLower()">@Model.Status</span>
+                    </div>
+                    <div class="od-item-list">
+                        @foreach (var i in Model.Items)
+                        {
+                            var vc = i.Veg ? "veg" : "non-veg";
+                            <div class="od-item-row">
+                                <div class="od-item-info">
+                                    <span class="veg-dot @vc"></span>
+                                    <div><span class="od-item-name">@i.Name</span></div>
+                                </div>
+                                <span class="od-item-qty">@("x" + i.Qty)</span>
+                                <span class="od-item-price">₹@((int)(i.Price * i.Qty))</span>
+                            </div>
+                        }
+                    </div>
+                    <div class="od-totals">
+                        <div class="od-total-row"><span>Subtotal</span><span>₹@Model.Subtotal.ToString("0")</span></div>
+                        @if (Model.Discount > 0) { <div class="od-total-row"><span>Discount</span><span>-₹@Model.Discount.ToString("0")</span></div> }
+                        <div class="od-total-row"><span>Tax (5%)</span><span>₹@Model.Tax.ToString("0")</span></div>
+                        <div class="od-total-row od-grand-total"><span>Total</span><span>₹@Model.Total.ToString("0")</span></div>
+                    </div>
+                </section>
+                <section class="om-panel od-actions-panel">
+                    <div class="panel-header"><h2>Actions</h2></div>
+                    <div class="od-action-list">
+                        @if (Model.Status == "Billing")
+                        {
+                            <a class="od-action-btn primary" href="/Billing/Bill?orderId=@Model.Id"><i class="bi bi-credit-card"></i> Open bill and take payment</a>
+                        }
+                        else if (Model.IsActive)
+                        {
+                            <a class="od-action-btn" target="_blank" href="/Kitchen/Kot?orderId=@Model.Id"><i class="bi bi-printer"></i> Print KOT</a>
+                            <a class="od-action-btn primary" href="/OrderManagement/Menu?orderId=@Model.Id"><i class="bi bi-plus-circle"></i> Add Items</a>
+                            if (next != null)
+                            {
+                                <form method="post" action="/OrderManagement/UpdateStatus">
+                                    <input type="hidden" name="orderId" value="@Model.Id" /><input type="hidden" name="op" value="next" />
+                                    <button type="submit" class="od-action-btn"><i class="bi bi-arrow-right-circle"></i> Mark @next</button>
+                                </form>
+                            }
+                            if (Model.Status != "Served")
+                            {
+                                <form method="post" action="/OrderManagement/UpdateStatus">
+                                    <input type="hidden" name="orderId" value="@Model.Id" /><input type="hidden" name="op" value="hold" />
+                                    <button type="submit" class="od-action-btn"><i class="bi bi-pause-circle"></i> @(Model.Status == "Hold" ? "Resume Order" : "Hold Order")</button>
+                                </form>
+                            }
+                            if (Model.Status == "Ready" || Model.Status == "Served")
+                            {
+                                <form method="post" action="/OrderManagement/UpdateStatus">
+                                    <input type="hidden" name="orderId" value="@Model.Id" /><input type="hidden" name="op" value="billing" />
+                                    <button type="submit" class="od-action-btn"><i class="bi bi-credit-card"></i> Send to Billing</button>
+                                </form>
+                            }
+                            <form method="post" action="/OrderManagement/UpdateStatus" onsubmit="return confirm('Cancel this order?');">
+                                <input type="hidden" name="orderId" value="@Model.Id" /><input type="hidden" name="op" value="cancel" />
+                                <button type="submit" class="od-action-btn danger"><i class="bi bi-x-circle"></i> Cancel Order</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <p class="om-empty">This order is @Model.Status.ToLower() and can no longer be changed.</p>
+                            @if (Model.Status == "Paid") { <a class="od-action-btn" href="/Billing/Bill?orderId=@Model.Id"><i class="bi bi-receipt"></i> View receipt</a> }
+                        }
+                    </div>
+                    @if (Model.Type != "dinein")
+                    {
+                        <div class="od-status-panel">
+                            <h3>Customer</h3>
+                            <p class="od-customer">@Model.CustomerName · @Model.CustomerPhone</p>
+                            @if (!string.IsNullOrEmpty(Model.Address)) { <p class="od-customer">@Model.Address</p> }
+                            @if (!string.IsNullOrEmpty(Model.RiderName)) { <p class="od-customer">Rider: @Model.RiderName @Model.RiderPhone</p> }
+                        </div>
+                    }
+                    <div class="od-status-panel">
+                        <h3>Order Timeline</h3>
+                        <ul class="od-timeline">
+                            @foreach (var t in Model.Timeline)
+                            {
+                                <li class="done"><i class="bi bi-check-circle-fill"></i> @t.Label — @t.At.ToString("h:mm tt")</li>
+                            }
+                            @if (idx >= 0)
+                            {
+                                for (var k = idx + 1; k < RESTAURANTPOS.Services.OrderStore.Flow.Length; k++)
+                                {
+                                    <li><i class="bi bi-circle"></i> @RESTAURANTPOS.Services.OrderStore.Flow[k]</li>
+                                }
+                            }
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/Dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+﻿/* =========================================================
+   Restaurant POS — Order Management Styles
+   Builds on dashboard.css (sidebar, topbar, panel, badges).
+   This file only adds what's unique to this page.
+   ========================================================= */
+
+/* ---------- Panel spacing (Order Management has 2 stacked panels) ---------- */
+
+.om-panel {
+    background: #fff;
+    border: 1px solid #EFE2D3;
+    border-radius: 14px;
+    padding: 1.25rem 1.4rem;
+    box-shadow: 0 4px 14px rgba(43, 27, 23, 0.05);
+    margin-bottom: 1.5rem;
+}
+
+    .om-panel .panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+    }
+
+        .om-panel .panel-header h2 {
+            font-size: 1.02rem;
+            margin: 0;
+            color: var(--espresso);
+        }
+
+/* ---------- Table board ---------- */
+
+.om-table-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.85rem;
+}
+
+.om-table-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 1rem 0.5rem;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+    .om-table-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(43, 27, 23, 0.1);
+    }
+
+.om-table-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.om-table-meta {
+    font-size: 0.72rem;
+    opacity: 0.85;
+}
+
+.om-table-card.available {
+    background: rgba(62, 142, 91, 0.12);
+    color: var(--green);
+}
+
+.om-table-card.occupied {
+    background: rgba(201, 106, 61, 0.15);
+    color: var(--terracotta);
+}
+
+.om-table-card.reserved {
+    background: rgba(214, 168, 95, 0.18);
+    color: var(--amber);
+}
+
+/* ---------- Takeaway / delivery order list ---------- */
+
+.om-order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.om-order-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid #F0E4D6;
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+    .om-order-card:hover {
+        border-color: var(--terracotta);
+        box-shadow: 0 4px 12px rgba(43, 27, 23, 0.06);
+    }
+
+.om-order-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 140px;
+}
+
+.om-order-id {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--espresso);
+}
+
+.om-order-type {
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.type-takeaway {
+    color: var(--amber);
+}
+
+.type-delivery {
+    color: var(--terracotta);
+}
+
+.om-order-meta {
+    flex: 1;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+    .om-table-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .om-table-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .om-order-card {
+        flex-wrap: wrap;
+    }
+
+    .filter-tabs {
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+    }
+}
+
+/* added: extra statuses + empty note */
+.status-hold{background:#e9ecef;color:#495057}
+.status-served{background:#e3f1e8;color:#1e6b3a}
+.om-empty{color:#7a7a7a;padding:8px 0;margin:0}
+
+.status-billing{background:#efe2f7;color:#6b3a8a}
+.status-paid{background:#e3f1e8;color:#1e6b3a}
+.status-cancelled{background:#f6dcda;color:#b3261e}

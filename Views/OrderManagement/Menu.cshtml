@@ -1,0 +1,207 @@
+@model List<RESTAURANTPOS.Models.MenuEntry>
+@{
+    Layout = null;
+    ViewData["Title"] = "Menu | Restaurant POS";
+    var orderType = ViewData["OrderType"] as string ?? "dinein";
+    var table = ViewData["Table"] as string;
+
+    string orderContextLabel = orderType switch
+    {
+        "takeaway" => "Takeaway",
+        "delivery" => "Delivery",
+        _ => $"Dine-in · Table {table ?? "?"}"
+    };
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/css/Dashboard.css" />
+    <link rel="stylesheet" href="~/css/Neworder.css" />
+    <link rel="stylesheet" href="~/css/Menu.css" />
+</head>
+<body>
+
+    <div class="dashboard-shell">
+
+        <!-- ===================== SIDEBAR ===================== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo"><i class="bi bi-shop"></i></div>
+                <div class="sidebar-brand-text">
+                    <span class="sidebar-name">Terracotta Bistro</span>
+                    <span class="sidebar-sub">Restaurant POS</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/Dashboard/Index" class="nav-item">
+                    <i class="bi bi-grid-1x2"></i> <span>Dashboard</span>
+                </a>
+                <a href="/OrderManagement/Order" class="nav-item active">
+                    <i class="bi bi-receipt"></i> <span>Order Management</span>
+                </a>
+                <a href="/Kitchen/Index" class="nav-item">
+                    <i class="bi bi-egg-fried"></i> <span>Kitchen</span>
+                </a>
+                <a href="/MenuManagement/Index" class="nav-item">
+                    <i class="bi bi-journal-richtext"></i> <span>Menu Management</span>
+                </a>
+                <a href="/Billing/Index" class="nav-item">
+                    <i class="bi bi-credit-card"></i> <span>Billing &amp; Payment</span>
+                </a>
+                <a href="/Billing/History" class="nav-item">
+                    <i class="bi bi-clock-history"></i> <span>Order History</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="bi bi-bar-chart"></i> <span>Reports</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item logout-link">
+                    <i class="bi bi-box-arrow-right"></i> <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- ===================== MAIN CONTENT ===================== -->
+        <div class="main-area">
+
+            <header class="topbar">
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div class="topbar-title">
+                    <a href="/OrderManagement/Order" class="back-link">
+                        <i class="bi bi-arrow-left"></i> Back to Order Management
+                    </a>
+                    <h1>Menu</h1>
+                    <p>@orderContextLabel — add items to the order.</p>
+                </div>
+            </header>
+
+            <!-- Step indicator: Select Table only appears for dine-in.
+                 Takeaway/Delivery never had that step, so it's left out
+                 entirely for them — not shown as "done", since it never happened. -->
+            <div class="step-indicator">
+                <div class="step-dot done">
+                    <span class="step-num"><i class="bi bi-check-lg"></i></span>
+                    <span class="step-label">Order Type</span>
+                </div>
+                <div class="step-line"></div>
+                @if (orderType == "dinein")
+                {
+                    <div class="step-dot done">
+                        <span class="step-num"><i class="bi bi-check-lg"></i></span>
+                        <span class="step-label">Select Table</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step-dot active">
+                        <span class="step-num">3</span>
+                        <span class="step-label">Menu</span>
+                    </div>
+                }
+                else
+                {
+                    <div class="step-dot active">
+                        <span class="step-num">2</span>
+                        <span class="step-label">Menu</span>
+                    </div>
+                }
+            </div>
+
+            <div class="menu-layout">
+
+                <!-- ===================== MENU LIST ===================== -->
+                <section class="menu-list-panel">
+
+                    <!-- Veg / Non-veg filter -->
+                    <div class="veg-filter">
+                        <button class="veg-filter-btn active" data-veg-filter="all">All</button>
+                        <button class="veg-filter-btn" data-veg-filter="veg">
+                            <span class="veg-dot veg"></span> Veg
+                        </button>
+                        <button class="veg-filter-btn" data-veg-filter="non-veg">
+                            <span class="veg-dot non-veg"></span> Non-Veg
+                        </button>
+                    </div>
+
+                    <!-- Category tabs -->
+                    <div class="category-tabs">
+                        <button class="category-tab active" data-category="all">All</button>
+                        <button class="category-tab" data-category="starter">Starter</button>
+                        <button class="category-tab" data-category="main">Main Course</button>
+                        <button class="category-tab" data-category="bread">Bread</button>
+                        <button class="category-tab" data-category="sweet">Sweet</button>
+                        <button class="category-tab" data-category="drinks">Drinks</button>
+                    </div>
+
+                    <!-- Menu item grid -->
+                    <div class="menu-grid" id="menuGrid">
+@foreach (var m in Model)
+{
+    var vegKey = m.Veg ? "veg" : "non-veg";
+    <div class="menu-item-card" data-veg="@vegKey" data-category="@m.Category" data-name="@m.Name" data-price="@((int)m.Price)">
+        <div class="menu-item-top">
+            <span class="veg-dot @vegKey"></span>
+            <span class="menu-item-price">₹@((int)m.Price)</span>
+        </div>
+        <h4 class="menu-item-name">@m.Name</h4>
+        <p class="menu-item-desc">@m.Description</p>
+        <button class="add-item-btn"><i class="bi bi-plus"></i> Add</button>
+    </div>
+}
+                    </div>
+                </section>
+
+                <!-- ===================== CART PANEL ===================== -->
+                <aside class="cart-panel">
+                    <div class="cart-header">
+                        <h2>Order Summary</h2>
+                        <span class="cart-context">@orderContextLabel</span>
+                    </div>
+
+                    <div class="cart-items" id="cartItems">
+                        <p class="cart-empty" id="cartEmptyMsg">No items added yet. Tap "Add" on a menu item to begin.</p>
+                    </div>
+
+                    <div class="cart-totals">
+                        <div class="cart-total-row">
+                            <span>Subtotal</span>
+                            <span id="cartSubtotal">₹0</span>
+                        </div>
+                        <div class="cart-total-row">
+                            <span>Tax (5%)</span>
+                            <span id="cartTax">₹0</span>
+                        </div>
+                        <div class="cart-total-row cart-grand-total">
+                            <span>Total</span>
+                            <span id="cartGrandTotal">₹0</span>
+                        </div>
+                    </div>
+
+                    <button class="place-order-btn" id="placeOrderBtn" disabled>
+                        <i class="bi bi-check-circle"></i> Place Order
+                    </button>
+                </aside>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/Dashboard.js"></script>
+    <script src="~/js/Menu.js"></script>
+</body>
+</html>

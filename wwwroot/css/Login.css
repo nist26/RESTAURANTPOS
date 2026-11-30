@@ -1,0 +1,432 @@
+﻿/* =========================================================
+   Restaurant POS — Login Page Styles
+   Theme: Deep Espresso / Warm Terracotta / Soft Gold / Cream
+   ========================================================= */
+
+:root {
+    --espresso: #2B1B17;
+    --terracotta: #C96A3D;
+    --gold: #D6A85F;
+    --cream: #FFF9F2;
+    --beige: #F3E8DC;
+    --terracotta-hover: #B65C31;
+    --text-muted: #7A6A61;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--beige);
+    color: var(--espresso);
+}
+
+/* Body centers a smaller, contained card instead of letting
+   the card stretch to fill the whole viewport */
+.login-page-bg {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.login-wrapper {
+    display: flex;
+    width: 100%;
+    max-width: 900px;
+    max-height: 560px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(43, 27, 23, 0.25);
+}
+
+/* ===================== LEFT / BRAND PANEL ===================== */
+
+.brand-panel {
+    position: relative;
+    flex: 1 1 42%;
+    background: linear-gradient(160deg, var(--espresso) 0%, #3a2620 100%);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem;
+    overflow: hidden;
+}
+
+.brand-content {
+    position: relative;
+    z-index: 2;
+    max-width: 420px;
+}
+
+.brand-logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--terracotta);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 20px rgba(201, 106, 61, 0.35);
+}
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem 0;
+    color: var(--cream);
+}
+
+.brand-title {
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.brand-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--cream);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.brand-description {
+    font-size: 0.95rem;
+    color: #d9c9bd;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.brand-features {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.brand-feature {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.9rem;
+    color: #ecdfd4;
+}
+
+    .brand-feature i {
+        color: var(--gold);
+        font-size: 1.05rem;
+    }
+
+/* decorative shapes — subtle, not distracting */
+.deco-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(214, 168, 95, 0.25);
+    z-index: 1;
+}
+
+.deco-circle-1 {
+    width: 320px;
+    height: 320px;
+    top: -80px;
+    right: -100px;
+}
+
+.deco-circle-2 {
+    width: 200px;
+    height: 200px;
+    bottom: -60px;
+    left: -60px;
+    border-color: rgba(255, 249, 242, 0.08);
+}
+
+.deco-icon {
+    position: absolute;
+    color: rgba(214, 168, 95, 0.12);
+    z-index: 1;
+}
+
+.deco-icon-1 {
+    font-size: 7rem;
+    bottom: 8%;
+    right: 8%;
+}
+
+.deco-icon-2 {
+    font-size: 4rem;
+    top: 10%;
+    left: 8%;
+}
+
+/* ===================== RIGHT / FORM PANEL ===================== */
+
+.form-panel {
+    flex: 1 1 58%;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 2.5rem;
+    overflow-y: auto;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 360px;
+}
+
+.form-header {
+    margin-bottom: 2rem;
+}
+
+.form-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    background: rgba(201, 106, 61, 0.1);
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+}
+
+.form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0 0 0.35rem 0;
+    color: var(--espresso);
+}
+
+.form-subtitle {
+    color: var(--text-muted);
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* form fields */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--espresso);
+    margin-bottom: 0.4rem;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    color: var(--text-muted);
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+.custom-input {
+    width: 100%;
+    padding: 0.7rem 1rem 0.7rem 2.6rem;
+    border: 1.5px solid #E5D8C9;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 0.95rem;
+    color: var(--espresso);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .custom-input::placeholder {
+        color: #B7A79A;
+    }
+
+    .custom-input:focus {
+        outline: none;
+        border-color: var(--terracotta);
+        box-shadow: 0 0 0 3px rgba(201, 106, 61, 0.15);
+    }
+
+#password.custom-input {
+    padding-right: 2.6rem;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1.05rem;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+    .toggle-password:hover {
+        color: var(--terracotta);
+    }
+
+.invalid-feedback-custom {
+    display: none;
+    color: #b3261e;
+    font-size: 0.8rem;
+    margin-top: 0.35rem;
+}
+
+.form-group.has-error .custom-input {
+    border-color: #b3261e;
+}
+
+.form-group.has-error .invalid-feedback-custom {
+    display: block;
+}
+
+/* remember me / forgot password row */
+.form-row-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    font-size: 0.88rem;
+}
+
+.form-check-input:checked {
+    background-color: var(--terracotta);
+    border-color: var(--terracotta);
+}
+
+.form-check-label {
+    color: var(--espresso);
+}
+
+.forgot-link {
+    color: var(--terracotta);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+    .forgot-link:hover {
+        text-decoration: underline;
+        color: var(--terracotta-hover);
+    }
+
+/* login button */
+.login-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--terracotta);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+    .login-btn:hover {
+        background: var(--terracotta-hover);
+    }
+
+    .login-btn:active {
+        transform: scale(0.99);
+    }
+
+.form-footer {
+    text-align: center;
+    margin-top: 1.75rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+/* ===================== RESPONSIVE ===================== */
+
+/* Tablet */
+@media (max-width: 992px) {
+    .brand-panel {
+        flex: 1 1 40%;
+        padding: 2.5rem 2rem;
+    }
+
+    .form-panel {
+        flex: 1 1 60%;
+    }
+
+    .brand-name {
+        font-size: 1.7rem;
+    }
+}
+
+/* Mobile — stack panels, trim decoration, drop the fixed card height */
+@media (max-width: 768px) {
+    .login-page-bg {
+        padding: 1.5rem 1rem;
+    }
+
+    .login-wrapper {
+        flex-direction: column;
+        max-height: none;
+        max-width: 420px;
+    }
+
+    .brand-panel {
+        flex: none;
+        padding: 2rem 1.5rem 1.5rem;
+        text-align: center;
+    }
+
+    .brand-content {
+        max-width: 100%;
+    }
+
+    .brand-logo {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .brand-features {
+        display: none; /* reduce clutter on small screens */
+    }
+
+    .deco-icon-1,
+    .deco-icon-2 {
+        display: none; /* keep mobile view clean */
+    }
+
+    .form-panel {
+        flex: none;
+        padding: 2rem 1.25rem 3rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .brand-name {
+        font-size: 1.4rem;
+    }
+
+    .form-title {
+        font-size: 1.5rem;
+    }
+}

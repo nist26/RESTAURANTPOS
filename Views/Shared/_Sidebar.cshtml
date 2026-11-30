@@ -1,0 +1,25 @@
+@{
+    var active = ViewData["Active"] as string ?? "";
+    string Cls(string k) => active == k ? "nav-item active" : "nav-item";
+}
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <div class="sidebar-logo"><i class="bi bi-shop"></i></div>
+        <div class="sidebar-brand-text">
+            <span class="sidebar-name">Terracotta Bistro</span>
+            <span class="sidebar-sub">Restaurant POS</span>
+        </div>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="/Dashboard/Dash" class="@Cls("dash")"><i class="bi bi-grid-1x2"></i> <span>Dashboard</span></a>
+        <a href="/OrderManagement/Order" class="@Cls("orders")"><i class="bi bi-receipt"></i> <span>Order Management</span></a>
+        <a href="/Kitchen/Index" class="@Cls("kitchen")"><i class="bi bi-egg-fried"></i> <span>Kitchen</span></a>
+        <a href="/MenuManagement/Index" class="@Cls("menu")"><i class="bi bi-journal-richtext"></i> <span>Menu Management</span></a>
+        <a href="/Billing/Index" class="@Cls("billing")"><i class="bi bi-credit-card"></i> <span>Billing &amp; Payment</span></a>
+        <a href="/Billing/History" class="@Cls("history")"><i class="bi bi-clock-history"></i> <span>Order History</span></a>
+        <a href="#" class="nav-item"><i class="bi bi-bar-chart"></i> <span>Reports</span></a>
+    </nav>
+    <div class="sidebar-footer">
+        <a href="#" class="nav-item logout-link"><i class="bi bi-box-arrow-right"></i> <span>Logout</span></a>
+    </div>
+</aside>

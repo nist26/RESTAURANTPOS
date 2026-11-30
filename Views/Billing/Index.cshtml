@@ -1,0 +1,84 @@
+@model List<RESTAURANTPOS.Models.PosOrder>
+@{
+    Layout = null;
+    ViewData["Title"] = "Billing & Payment | Restaurant POS";
+    ViewData["Active"] = "billing";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/Dashboard.css" />
+    <link rel="stylesheet" href="~/css/Order.css" />
+    <link rel="stylesheet" href="~/css/Pos.css" />
+</head>
+<body>
+    <div class="dashboard-shell">
+        <partial name="_Sidebar" />
+        <div class="main-area">
+            <header class="topbar">
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar"><i class="bi bi-list"></i></button>
+                <div class="topbar-title">
+                    <h1>Billing &amp; Payment</h1>
+                    <p>Take payment and print bills.</p>
+                </div>
+                <div class="topbar-actions"></div>
+            </header>
+            @{
+                var waiting = Model.Where(o => o.Status == "Billing").ToList();
+                var canBill = Model.Where(o => o.Status == "Ready" || o.Status == "Served").ToList();
+                var paidToday = Model.Where(o => o.Status == "Paid" && o.PaidAt?.Date == DateTime.Today).OrderByDescending(o => o.PaidAt).ToList();
+            }
+            <div class="stat-row">
+                <div class="stat"><span>Waiting for payment</span><b>@waiting.Count</b></div>
+                <div class="stat"><span>Collected today</span><b>₹@paidToday.Sum(o => o.Total).ToString("0")</b></div>
+                <div class="stat"><span>Bills paid today</span><b>@paidToday.Count</b></div>
+            </div>
+            <section class="om-panel">
+                <div class="panel-header"><h2>Waiting for payment</h2></div>
+                @if (!waiting.Any()) { <p class="om-empty">No bills waiting.</p> }
+                @foreach (var o in waiting)
+                {
+                    <div class="bill-row">
+                        <span><b>@o.Id</b> · @(o.Type == "dinein" ? "Table " + o.Table : o.TypeLabel)</span>
+                        <span>₹@o.Total.ToString("0")</span>
+                        <a class="kot-btn primary" href="/Billing/Bill?orderId=@o.Id">Take payment</a>
+                    </div>
+                }
+            </section>
+            <section class="om-panel">
+                <div class="panel-header"><h2>Ready to bill</h2></div>
+                @if (!canBill.Any()) { <p class="om-empty">Orders appear here once the kitchen marks them ready.</p> }
+                @foreach (var o in canBill)
+                {
+                    <div class="bill-row">
+                        <span><b>@o.Id</b> · @(o.Type == "dinein" ? "Table " + o.Table : o.TypeLabel) · <span class="status-badge status-@o.Status.ToLower()">@o.Status</span></span>
+                        <span>₹@o.Total.ToString("0")</span>
+                        <form method="post" action="/Billing/Generate"><input type="hidden" name="orderId" value="@o.Id" /><button class="kot-btn" type="submit">Generate bill</button></form>
+                    </div>
+                }
+            </section>
+            <section class="om-panel">
+                <div class="panel-header"><h2>Paid today</h2></div>
+                @if (!paidToday.Any()) { <p class="om-empty">No payments yet today.</p> }
+                @foreach (var o in paidToday)
+                {
+                    <div class="bill-row">
+                        <span><b>@o.BillNo</b> · @o.Id · @o.PaymentMethod · @(o.PaidAt?.ToString("h:mm tt"))</span>
+                        <span>₹@o.Total.ToString("0")</span>
+                        <a class="kot-btn" href="/Billing/Bill?orderId=@o.Id">Receipt</a>
+                    </div>
+                }
+            </section>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/Dashboard.js"></script>
+</body>
+</html>

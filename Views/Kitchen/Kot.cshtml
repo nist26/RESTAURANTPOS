@@ -1,0 +1,18 @@
+@model RESTAURANTPOS.Models.PosOrder
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" /><title>KOT @Model.Id</title>
+<link rel="stylesheet" href="~/css/Pos.css" /></head>
+<body class="slip-body">
+<div class="slip">
+    <h2>KITCHEN ORDER TICKET</h2>
+    <p class="slip-c"><b>@Model.Id</b></p>
+    <p class="slip-c">@(Model.Type == "dinein" ? "Table " + Model.Table : Model.TypeLabel)</p>
+    <p class="slip-c">@Model.PlacedAt.ToString("dd MMM yyyy, h:mm tt")</p>
+    <hr />
+    @foreach (var i in Model.Items) { <p class="slip-row"><span>@i.Name</span><b>x @i.Qty</b></p> }
+    <hr />
+    <p class="slip-c">@Model.ItemCount item(s)</p>
+    <button class="no-print slip-btn" onclick="window.print()">Print</button>
+</div>
+</body></html>
